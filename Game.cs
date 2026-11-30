@@ -12,7 +12,7 @@ public class Game
     public bool IsWon { get; private set; }     // игрок дошёл до выхода
 
     // Игра закончена: победа или игрок погиб.
-    public bool IsOver => IsWon  !Player.IsAlive;
+    public bool IsOver => IsWon || !Player.IsAlive;
 
     // Новая игра: всё расставляется так, как записано в Levels.
     public Game()
@@ -75,7 +75,7 @@ public class Game
         for (int i = 0; i < Monsters.Length; i++)
         {
             Monster monster = Monsters[i];
-            if (!monster.IsAlive  !IsNextToPlayer(monster))
+            if (!monster.IsAlive || !IsNextToPlayer(monster))
                 continue;
 
             if (message != "")
